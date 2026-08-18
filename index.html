@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Your Property Agent | Houses for Sale</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    nav {
+      background: #0b3d2e;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #d8b56a;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 550px;
+      background:
+        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 25px;
+      background: #d8b56a;
+      color: #111;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      margin: 5px;
+    }
+
+    .button:hover {
+      background: white;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 70px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 35px;
+      color: #0b3d2e;
+    }
+
+    .section-title p {
+      color: #666;
+      margin-top: 8px;
+    }
+
+    /* PROPERTY CARDS */
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .property-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    }
+
+    .property-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .property-info {
+      padding: 20px;
+    }
+
+    .property-info h3 {
+      color: #0b3d2e;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 23px;
+      font-weight: bold;
+      color: #b48628;
+      margin: 10px 0;
+    }
+
+    .details {
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .status {
+      display: inline-block;
+      background: #198754;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    /* SELL SECTION */
+    .sell-box {
+      max-width: 850px;
+      margin: auto;
+      background: #0b3d2e;
+      color: white;
+      padding: 45px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .sell-box h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .sell-box p {
+      margin-bottom: 25px;
+    }
+
+    /* ABOUT */
+    .about {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .agent-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: #eee;
+      text-align: center;
+    }
+
+    .contact p {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #082b20;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav a {
+        margin: 0 6px;
+        font-size: 14px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 50px 5%;
+      }
+
+      .sell-box {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">YOUR PROPERTY AGENT</div>
+
+    <div>
+      <a href="#home">Home</a>
+      <a href="#properties">Properties</a>
+      <a href="#sell">Sell Your House</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div>
+      <h1>Find Your Dream Home</h1>
+
+      <p>
+        Houses for Sale • Property Consultation • Trusted Service
+      </p>
+
+      <a href="#properties" class="button">
+        View Properties
+      </a>
+
+      <a href="#sell" class="button">
+        Sell Your House
+      </a>
+    </div>
+  </section>
+
+
+  <!-- PROPERTIES -->
+  <section id="properties">
+
+    <div class="section-title">
+      <h2>Featured Properties</h2>
+      <p>Available properties for sale</p>
+    </div>
+
+    <div class="properties">
+
+
+      <!-- PROPERTY 1 -->
+      <div class="property-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
+          alt="Modern house"
+        >
+
+        <div class="property-info">
+
+          <span class="status">
+            AVAILABLE
+          </span>
+
+          <h3>Modern Double Storey House</h3>
+
+          <p>
+            📍 Melaka
+          </p>
+
+          <div class="price">
+            RM 480,000
+          </div>
+
+          <p class="details">
+            🛏 4 Bedrooms &nbsp; | &nbsp;
+            🚿 3 Bathrooms
+          </p>
+
+          <a
+            href="https://wa.me/60123456789?text=Hi,%20I%20am%20interested%20in%20the%20Modern%20Double%20Storey%20House"
+            class="button"
+            target="_blank"
+          >
+            WhatsApp
+          </a>
+
+        </div>
+      </div>
+
+
+      <!-- PROPERTY 2 -->
+      <div class="property-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+          alt="Luxury house"
+        >
+
+        <div class="property-info">
+
+          <span class="status">
+            AVAILABLE
+          </span>
+
+          <h3>Luxury Family Home</h3>
+
+          <p>
+            📍 Ayer Keroh
+          </p>
+
+          <div class="price">
+            RM 650,000
+          </div>
+
+          <p class="details">
+            🛏 5 Bedrooms &nbsp; | &nbsp;
+            🚿 4 Bathrooms
+          </p>
+
+          <a
+            href="https://wa.me/60123456789?text=Hi,%20I%20am%20interested%20in%20the%20Luxury%20Family%20Home"
+            class="button"
+            target="_blank"
+          >
+            WhatsApp
+          </a>
+
+        </div>
+      </div>
+
+
+      <!-- PROPERTY 3 -->
+      <div class="property-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80"
+          alt="Family house"
+        >
+
+        <div class="property-info">
+
+          <span class="status">
+            AVAILABLE
+          </span>
+
+          <h3>Family Terrace House</h3>
+
+          <p>
+            📍 Bukit Beruang
+          </p>
+
+          <div class="price">
+            RM 420,000
+          </div>
+
+          <p class="details">
+            🛏 4 Bedrooms &nbsp; | &nbsp;
+            🚿 3 Bathrooms
+          </p>
+
+          <a
+            href="https://wa.me/60123456789?text=Hi,%20I%20am%20interested%20in%20the%20Family%20Terrace%20House"
+            class="button"
+            target="_blank"
+          >
+            WhatsApp
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SELL YOUR HOUSE -->
+  <section id="sell">
+
+    <div class="sell-box">
+
+      <h2>Want to Sell Your House?</h2>
+
+      <p>
+        Thinking of selling your property?
+        Send me your property details and I will contact you.
+      </p>
+
+      <!-- TEMPORARY FORM BUTTON -->
+      <a
+        href="https://forms.google.com/"
+        target="_blank"
+        class="button"
+      >
+        Submit Your Property
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+  <section id="about">
+
+    <div class="about">
+
+      <div class="section-title">
+        <h2>About Me</h2>
+      </div>
+
+      <img
+        class="agent-photo"
+        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+        alt="Property agent"
+      >
+
+      <h3>Your Name</h3>
+
+      <p>
+        I am a property agent helping buyers find suitable
+        homes and helping property owners sell their properties.
+      </p>
+
+      <p>
+        📍 Serving Melaka and surrounding areas
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+
+    <div class="section-title">
+      <h2>Contact Me</h2>
+      <p>Let's talk about your property</p>
+    </div>
+
+    <p>📱 WhatsApp: +60 12-345 6789</p>
+
+    <p>📧 Email: yourname@email.com</p>
+
+    <a
+      href="https://wa.me/60123456789"
+      target="_blank"
+      class="button"
+    >
+      Chat on WhatsApp
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <p>
+      © 2026 Your Property Agent. All Rights Reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>
